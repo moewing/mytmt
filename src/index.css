@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ── Design tokens (dark default) ── */
+:root {
+  --bg-from:   #1a0533;
+  --bg-mid:    #0d0118;
+  --bg-to:     #000000;
+  --surface:         rgba(255,255,255,0.06);
+  --surface-hover:   rgba(255,255,255,0.10);
+  --border:          rgba(255,255,255,0.10);
+  --border-subtle:   rgba(255,255,255,0.06);
+  --text-1: #ffffff;
+  --text-2: rgba(255,255,255,0.55);
+  --text-3: rgba(255,255,255,0.28);
+  --rose:        #f43f5e;
+  --rose-dark:   #e11d48;
+  --purple:      #a855f7;
+  --shadow-rose:   rgba(244,63,94,0.5);
+  --shadow-purple: rgba(168,85,247,0.4);
+}
+
+[data-theme="light"] {
+  --bg-from: #fce7f3;
+  --bg-mid:  #f3e8ff;
+  --bg-to:   #ede9fe;
+  --surface:        rgba(26,5,51,0.05);
+  --surface-hover:  rgba(26,5,51,0.09);
+  --border:         rgba(26,5,51,0.13);
+  --border-subtle:  rgba(26,5,51,0.07);
+  --text-1: #1a0533;
+  --text-2: rgba(26,5,51,0.62);
+  --text-3: rgba(26,5,51,0.36);
+  --rose:       #e11d48;
+  --rose-dark:  #be123c;
+  --purple:     #9333ea;
+  --shadow-rose:   rgba(225,29,72,0.30);
+  --shadow-purple: rgba(147,51,234,0.25);
+}
+
+/* Smooth theme transition */
+.theme-transitioning,
+.theme-transitioning * {
+  transition:
+    background-color 0.45s ease,
+    background      0.45s ease,
+    border-color    0.45s ease,
+    color           0.45s ease,
+    box-shadow      0.45s ease,
+    filter          0.45s ease,
+    opacity         0.45s ease !important;
+}
+
+/* ── Custom range slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 8px var(--shadow-rose);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* ── Keyframe animations ── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.94); opacity: 0.6; }
+  70%  { transform: scale(1.08); opacity: 0; }
+  100% { transform: scale(0.94); opacity: 0; }
+}
+@keyframes celebrate {
+  0%   { transform: scale(1) rotate(0deg); }
+  25%  { transform: scale(1.10) rotate(-3deg); }
+  50%  { transform: scale(1.15) rotate(3deg); }
+  75%  { transform: scale(1.08) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; }
+}
+@keyframes tick-bounce {
+  0%   { transform: scale(1.06); }
+  55%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes ripple-expand {
+  0%   { transform: scale(0);  opacity: 0.55; }
+  100% { transform: scale(38); opacity: 0; }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes neon-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%            { opacity: 0.85; }
+  97%            { opacity: 1; }
+  98%            { opacity: 0.9; }
+}
+
+/* ── Utility classes ── */
+.animate-pulse-ring  { animation: pulse-ring  1.6s cubic-bezier(.215,.61,.355,1) infinite; }
+.animate-celebrate   { animation: celebrate   0.65s ease-in-out; }
+.animate-fade-in-up  { animation: fade-in-up  0.4s ease-out both; }
+.animate-fade-in     { animation: fade-in     0.3s ease-out both; }
+.animate-float       { animation: float       3s   ease-in-out infinite; }
+.animate-glow-pulse  { animation: glow-pulse  2.2s ease-in-out infinite; }
+.animate-tick-bounce { animation: tick-bounce 0.28s cubic-bezier(.34,1.56,.64,1) both; }
+.animate-ripple      { animation: ripple-expand 0.65s linear forwards; }
+.animate-slide-up    { animation: slide-up   0.38s cubic-bezier(.32,.72,0,1); }
+.animate-neon-flicker { animation: neon-flicker 6s ease-in-out infinite; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #e11d48, #f43f5e, #c084fc, #f43f5e, #e11d48);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
